@@ -11,6 +11,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    profiles:
+      - serve
   db:
     image: postgres:19
     restart: always
