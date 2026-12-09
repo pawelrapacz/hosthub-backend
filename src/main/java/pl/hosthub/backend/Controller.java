@@ -1,5 +1,6 @@
 package pl.hosthub.backend;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,12 +13,9 @@ import pl.hosthub.backend.db.User;
 
 @RestController
 @RequestMapping("/api")
+@RequiredArgsConstructor
 public class Controller {
     private final UserRepository userRepository;
-
-    public Controller(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
 
     @GetMapping("/")
     public Greeting greeting() {

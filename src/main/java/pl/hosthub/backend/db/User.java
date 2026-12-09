@@ -2,13 +2,16 @@ package pl.hosthub.backend.db;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "users")
 public class User {
-    protected User() {}
-
     public User(String name) {
         this.name = name;
     }
