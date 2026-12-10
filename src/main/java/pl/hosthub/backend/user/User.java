@@ -5,6 +5,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
+import pl.hosthub.backend.reservation.Reservation;
+
+import java.util.List;
 
 @Getter
 @Setter
@@ -12,9 +15,6 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(name = "users")
 public class User {
-    public User(String name) {
-        this.name = name;
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,4 +32,8 @@ public class User {
     @Column(nullable = false)
     @ColumnDefault(value = "USER")
     private String role;
+
+    @OneToMany(mappedBy = "user")
+    private List<Reservation> reservations;
+
 }
