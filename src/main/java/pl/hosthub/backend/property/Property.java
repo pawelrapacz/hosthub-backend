@@ -1,13 +1,10 @@
-package pl.hosthub.backend.db;
+package pl.hosthub.backend.property;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 
@@ -34,7 +31,7 @@ public class Property {
     private String cleaningChecklist;
 
     @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal price;
+    private BigDecimal basePrice;
 
     @Column(nullable = false)
     private String address;
@@ -46,12 +43,13 @@ public class Property {
     private Short roomCount;
 
     @Column(nullable = false)
-    @ColumnDefault(value = "true")
-    private Boolean active;
-
-    @Column(nullable = false)
     private Short minNights;
 
     @Column
     private Short maxNights;
+
+    @Column(nullable = false)
+    @ColumnDefault(value = "true")
+    private Boolean active;
+
 }

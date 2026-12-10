@@ -1,11 +1,15 @@
-INSERT INTO users (name) VALUES ('John');
+INSERT INTO users (username, password, name, role) VALUES ('john1', 'qwerty', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john2', 'qwerty', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john3', 'qwerty', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john4', 'qwerty', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john5', 'qwerty', 'John', 'USER');
 
 INSERT INTO properties (
     name,
     description,
     equipment,
     cleaning_checklist,
-    price,
+    base_price,
     address,
     max_guests,
     room_count,
