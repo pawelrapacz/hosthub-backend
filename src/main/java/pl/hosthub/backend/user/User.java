@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import pl.hosthub.backend.reservation.Reservation;
 
 import java.util.List;
@@ -29,9 +31,11 @@ public class User {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(nullable = false, columnDefinition = "user_role")
     @ColumnDefault(value = "USER")
-    private String role;
+    private UserRole role;
 
     @OneToMany(mappedBy = "user")
     private List<Reservation> reservations;

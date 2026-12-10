@@ -2,12 +2,18 @@ DROP TABLE IF EXISTS reservations CASCADE;
 DROP TABLE IF EXISTS properties CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 
+DROP TYPE IF EXISTS user_role;
+CREATE TYPE user_role AS ENUM (
+    'USER',
+    'ADMIN'
+);
+
 CREATE TABLE users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'USER'
+    role user_role NOT NULL DEFAULT 'USER'
 );
 
 CREATE TABLE properties (
@@ -27,7 +33,7 @@ CREATE TABLE properties (
     CONSTRAINT nights_range CHECK (max_nights IS NULL OR max_nights >= min_nights)
 );
 
-DROP TYPE IF EXISTS reservation_status CASCADE;
+DROP TYPE IF EXISTS reservation_status;
 CREATE TYPE reservation_status AS ENUM (
     'PENDING',
     'CONFIRMED',
