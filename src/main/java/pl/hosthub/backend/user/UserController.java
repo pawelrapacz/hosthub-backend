@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-import pl.hosthub.backend.Greeting;
 import pl.hosthub.backend.reservation.ReservationDTO;
 
 @RestController
@@ -36,17 +35,6 @@ class UserController {
     @GetMapping("/{id}/reservations")
     List<ReservationDTO> getUserReservations(@PathVariable("id") Long id) {
         return userService.getUserReservations(id);
-    }
-
-    @GetMapping("/")
-    Greeting greeting() {
-        List<UserDTO> users = userService.getUsers();
-        if (!users.isEmpty()) {
-            UserDTO user = users.getFirst();
-            return new Greeting(user.id(), "Hello, " + user.name());
-        } else {
-            return new Greeting(-1, "Hello, World!hvjhgugigugufufy");
-        }
     }
 
     private final UserService userService;
