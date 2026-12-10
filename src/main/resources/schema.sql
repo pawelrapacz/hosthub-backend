@@ -1,4 +1,7 @@
-DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS reservations CASCADE;
+DROP TABLE IF EXISTS properties CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+
 CREATE TABLE users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
@@ -7,7 +10,6 @@ CREATE TABLE users (
     role VARCHAR(20) NOT NULL DEFAULT 'USER'
 );
 
-DROP TABLE IF EXISTS properties;
 CREATE TABLE properties (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -23,4 +25,27 @@ CREATE TABLE properties (
     active BOOL NOT NULL DEFAULT TRUE,
 
     CONSTRAINT nights_range CHECK (max_nights IS NULL OR max_nights >= min_nights)
+);
+
+DROP TYPE IF EXISTS reservation_status CASCADE;
+CREATE TYPE reservation_status AS ENUM (
+    'PENDING',
+    'CONFIRMED',
+    'REJECTED',
+    'CANCELLED',
+    'COMPLETED'
+);
+
+CREATE TABLE reservations (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    property_id BIGINT NOT NULL,
+    begin_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    guest_count SMALLINT NOT NULL,
+    status reservation_status NOT NULL,
+    price NUMERIC(10, 2) NOT NULL,
+
+    CONSTRAINT fk_reservation_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT fk_reservation_property FOREIGN KEY (property_id) REFERENCES properties(id)
 );

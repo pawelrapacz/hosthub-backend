@@ -11,7 +11,7 @@ import org.hibernate.annotations.ColumnDefault;
 @NoArgsConstructor
 @Entity
 @Table(name = "users")
-class User {
+public class User {
     public User(String name) {
         this.name = name;
     }
