@@ -11,14 +11,14 @@ import java.util.List;
 public class PropertyService {
 
     PropertyDto getPropertyById(Long id) {
-        return new PropertyDto(
+        return propertyMapper.toDto(
                 propertyRepository.findById(id).orElseThrow(() -> new PropertyNotFoudException(id)));
     }
 
     List<PropertyDto> getProperties() {
-        return propertyRepository.findAll().stream().map(PropertyDto::new).toList();
+        return propertyRepository.findAll().stream().map(propertyMapper::toDto).toList();
     }
 
     private final PropertyRepository propertyRepository;
-
+    private final PropertyMapper propertyMapper;
 }
