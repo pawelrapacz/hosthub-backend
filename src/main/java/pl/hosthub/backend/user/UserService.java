@@ -3,7 +3,7 @@ package pl.hosthub.backend.user;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pl.hosthub.backend.exception.UserNotFoundException;
-import pl.hosthub.backend.reservation.ReservationDTO;
+import pl.hosthub.backend.reservation.ReservationDto;
 
 import java.util.List;
 
@@ -11,22 +11,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserService {
 
-    UserDTO getUserById(Long id) {
-        return new UserDTO(getUserEntity(id));
+    UserDto getUserById(Long id) {
+        return new UserDto(getUserEntity(id));
     }
 
-    UserDTO getUserByUsername(String username) {
-        return new UserDTO(
+    UserDto getUserByUsername(String username) {
+        return new UserDto(
                 userRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException(username)));
     }
 
-    List<UserDTO> getUsers() {
-        return userRepository.findAll().stream().map(UserDTO::new).toList();
+    List<UserDto> getUsers() {
+        return userRepository.findAll().stream().map(UserDto::new).toList();
     }
 
-    List<ReservationDTO> getUserReservations(Long id) {
+    List<ReservationDto> getUserReservations(Long id) {
         User user = getUserEntity(id);
-        return user.getReservations().stream().map(ReservationDTO::new).toList();
+        return user.getReservations().stream().map(ReservationDto::new).toList();
     }
 
     private User getUserEntity(Long id) {

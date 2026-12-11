@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pl.hosthub.backend.exception.PropertyNotFoudException;
-import pl.hosthub.backend.exception.UserNotFoundException;
 
 import java.util.List;
 
@@ -17,12 +16,12 @@ import java.util.List;
 class PropertyController {
 
     @GetMapping
-    List<PropertyDTO> getProperties() {
+    List<PropertyDto> getProperties() {
         return propertyService.getProperties();
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<PropertyDTO> getProperty(@PathVariable("id") Long id) {
+    ResponseEntity<PropertyDto> getProperty(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(propertyService.getPropertyById(id));
         } catch (PropertyNotFoudException exception) {

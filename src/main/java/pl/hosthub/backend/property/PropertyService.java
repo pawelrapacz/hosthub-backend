@@ -10,13 +10,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PropertyService {
 
-    PropertyDTO getPropertyById(Long id) {
-        return new PropertyDTO(
+    PropertyDto getPropertyById(Long id) {
+        return new PropertyDto(
                 propertyRepository.findById(id).orElseThrow(() -> new PropertyNotFoudException(id)));
     }
 
-    List<PropertyDTO> getProperties() {
-        return propertyRepository.findAll().stream().map(PropertyDTO::new).toList();
+    List<PropertyDto> getProperties() {
+        return propertyRepository.findAll().stream().map(PropertyDto::new).toList();
     }
 
     private final PropertyRepository propertyRepository;

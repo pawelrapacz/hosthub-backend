@@ -10,12 +10,12 @@ import java.util.List;
 @RequiredArgsConstructor
 class ReservationService {
 
-    List<ReservationDTO> getReservations() {
-        return reservarionRepository.findAll().stream().map(ReservationDTO::new).toList();
+    List<ReservationDto> getReservations() {
+        return reservarionRepository.findAll().stream().map(ReservationDto::new).toList();
     }
 
-    ReservationDTO getReservationById(Long id) {
-        return new ReservationDTO(
+    ReservationDto getReservationById(Long id) {
+        return new ReservationDto(
                 reservarionRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id)));
     }
 

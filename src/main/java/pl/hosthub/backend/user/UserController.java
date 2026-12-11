@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 import pl.hosthub.backend.exception.UserNotFoundException;
-import pl.hosthub.backend.reservation.ReservationDTO;
+import pl.hosthub.backend.reservation.ReservationDto;
 
 @RestController
 @RequestMapping("/users")
@@ -19,12 +19,12 @@ import pl.hosthub.backend.reservation.ReservationDTO;
 class UserController {
 
     @GetMapping
-    List<UserDTO> getUsers() {
+    List<UserDto> getUsers() {
         return userService.getUsers();
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<UserDTO> getUserById(@PathVariable("id") Long id) {
+    ResponseEntity<UserDto> getUserById(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(userService.getUserById(id));
         } catch (UserNotFoundException exception) {
@@ -33,7 +33,7 @@ class UserController {
     }
 
     @GetMapping("/username/{username}")
-    ResponseEntity<UserDTO> getUserByUsername(@PathVariable("username") String username) {
+    ResponseEntity<UserDto> getUserByUsername(@PathVariable("username") String username) {
         try {
             return ResponseEntity.ok(userService.getUserByUsername(username));
         } catch (UserNotFoundException exception) {
@@ -43,7 +43,7 @@ class UserController {
 
     @Transactional
     @GetMapping("/{id}/reservations")
-    ResponseEntity<List<ReservationDTO>> getUserReservations(@PathVariable("id") Long id) {
+    ResponseEntity<List<ReservationDto>> getUserReservations(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(userService.getUserReservations(id));
         } catch (UserNotFoundException exception) {

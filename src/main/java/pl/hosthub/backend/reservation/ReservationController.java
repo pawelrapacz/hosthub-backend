@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pl.hosthub.backend.exception.ReservationNotFoundException;
-import pl.hosthub.backend.exception.UserNotFoundException;
 
 import java.util.List;
 
@@ -17,12 +16,12 @@ import java.util.List;
 class ReservationController {
 
     @GetMapping
-    List<ReservationDTO> getReservations() {
+    List<ReservationDto> getReservations() {
         return reservationService.getReservations();
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<ReservationDTO> getReservation(@PathVariable("id") Long id) {
+    ResponseEntity<ReservationDto> getReservation(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(reservationService.getReservationById(id));
         } catch (ReservationNotFoundException exception) {

@@ -1,8 +1,8 @@
 package pl.hosthub.backend.user;
 
-public record UserDTO(Long id, String username, String name, UserRole role) {
+public record UserDto(Long id, String username, String name, UserRole role) {
 
-    public UserDTO(User user) {
+    public UserDto(User user) {
         this(user.getId(), user.getUsername(), user.getName(), user.getRole());
     }
 
