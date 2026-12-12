@@ -37,7 +37,7 @@ public class User {
     @ColumnDefault(value = "USER")
     private UserRole role;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Reservation> reservations;
 
 }
