@@ -1,7 +1,10 @@
 package pl.hosthub.backend.user;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestBody;
 import pl.hosthub.backend.exception.UserNotFoundException;
 import pl.hosthub.backend.reservation.ReservationDto;
 import pl.hosthub.backend.reservation.ReservationMapper;
@@ -30,10 +33,31 @@ public class UserService {
         return user.getReservations().stream().map(reservationMapper::toDto).toList();
     }
 
+    @Transactional
+    UserDto createUser(@RequestBody UserRequest request) {
+        var user = userMapper.toEntity(request);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userMapper.toDto(userRepository.save(user));
+    }
+
+    @Transactional
+    UserDto updateUser(Long id, @RequestBody UserRequest request) {
+        var user = getUserEntity(id);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userMapper.updateEntity(request, user);
+        return userMapper.toDto(user);
+    }
+
+    @Transactional
+    void deleteUser(Long id) {
+        userRepository.deleteById(id);
+    }
+
     private User getUserEntity(Long id) {
         return userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
     }
 
+    private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final ReservationMapper reservationMapper;
