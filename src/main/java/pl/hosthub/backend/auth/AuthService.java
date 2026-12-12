@@ -6,12 +6,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextHolderStrategy;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
+import pl.hosthub.backend.auth.security.UserPrincipal;
+import pl.hosthub.backend.user.UserDto;
+import pl.hosthub.backend.user.UserService;
 
 @Service
 @RequiredArgsConstructor
@@ -29,7 +33,6 @@ public class AuthService {
 
         contextRepository.saveContext(securityContext, request, response);
     }
-
 
     private final SecurityContextHolderStrategy contextHolderStrategy =
             SecurityContextHolder.getContextHolderStrategy();

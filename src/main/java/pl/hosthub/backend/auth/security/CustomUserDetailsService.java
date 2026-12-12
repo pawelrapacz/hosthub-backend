@@ -18,7 +18,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         var user =
                 userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("User not " +
                         "found of username: " + username));
-        return new UserPrincipal(user);
+        return new UserPrincipal(user.getId(), user.getUsername(), user.getPassword());
     }
 
     private final UserRepository userRepository;
