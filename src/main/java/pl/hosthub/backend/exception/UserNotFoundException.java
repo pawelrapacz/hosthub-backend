@@ -1,6 +1,6 @@
 package pl.hosthub.backend.exception;
 
-public class UserNotFoundException extends RuntimeException {
+public class UserNotFoundException extends ResourceNotFoundException {
 
     public UserNotFoundException(Long id) {
         super("User not found with id: " + id);

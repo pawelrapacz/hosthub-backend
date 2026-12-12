@@ -6,7 +6,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import pl.hosthub.backend.exception.PropertyNotFoudException;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
@@ -45,11 +48,6 @@ class PropertyController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deleteProperty(@PathVariable("id") Long id) {
         propertyService.deleteProperty(id);
-    }
-
-    @ExceptionHandler(PropertyNotFoudException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    void handleNotFound() {
     }
 
     private final PropertyService propertyService;

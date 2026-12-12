@@ -3,7 +3,7 @@ package pl.hosthub.backend.property;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import pl.hosthub.backend.exception.PropertyNotFoudException;
+import pl.hosthub.backend.exception.PropertyNotFoundException;
 
 import java.util.List;
 
@@ -39,7 +39,7 @@ public class PropertyService {
     }
 
     private Property findProperty(Long id) {
-        return propertyRepository.findById(id).orElseThrow(() -> new PropertyNotFoudException(id));
+        return propertyRepository.findById(id).orElseThrow(() -> new PropertyNotFoundException(id));
     }
 
     private final PropertyRepository propertyRepository;

@@ -24,31 +24,19 @@ class UserController {
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<UserDto> getUserById(@PathVariable("id") Long id) {
-        try {
-            return ResponseEntity.ok(userService.getUserById(id));
-        } catch (UserNotFoundException exception) {
-            return ResponseEntity.notFound().build();
-        }
+    UserDto getUserById(@PathVariable("id") Long id) {
+        return userService.getUserById(id);
     }
 
     @GetMapping("/username/{username}")
-    ResponseEntity<UserDto> getUserByUsername(@PathVariable("username") String username) {
-        try {
-            return ResponseEntity.ok(userService.getUserByUsername(username));
-        } catch (UserNotFoundException exception) {
-            return ResponseEntity.notFound().build();
-        }
+    UserDto getUserByUsername(@PathVariable("username") String username) {
+        return userService.getUserByUsername(username);
     }
 
     @Transactional
     @GetMapping("/{id}/reservations")
-    ResponseEntity<List<ReservationDto>> getUserReservations(@PathVariable("id") Long id) {
-        try {
-            return ResponseEntity.ok(userService.getUserReservations(id));
-        } catch (UserNotFoundException exception) {
-            return ResponseEntity.notFound().build();
-        }
+    List<ReservationDto> getUserReservations(@PathVariable("id") Long id) {
+        return userService.getUserReservations(id);
     }
 
     private final UserService userService;

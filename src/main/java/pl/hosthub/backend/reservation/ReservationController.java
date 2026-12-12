@@ -21,12 +21,8 @@ class ReservationController {
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<ReservationDto> getReservation(@PathVariable("id") Long id) {
-        try {
-            return ResponseEntity.ok(reservationService.getReservationById(id));
-        } catch (ReservationNotFoundException exception) {
-            return ResponseEntity.notFound().build();
-        }
+    ReservationDto getReservation(@PathVariable("id") Long id) {
+        return reservationService.getReservationById(id);
     }
 
     private final ReservationService reservationService;
