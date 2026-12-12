@@ -1,8 +1,8 @@
-INSERT INTO users (username, password, name, role) VALUES ('john1', 'qwerty', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john2', 'qwerty', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john3', 'qwerty', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john4', 'qwerty', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john5', 'qwerty', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john1', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john2', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john3', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john4', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
+INSERT INTO users (username, password, name, role) VALUES ('john5', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
 
 INSERT INTO properties (
     name,
