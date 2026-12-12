@@ -1,13 +1,14 @@
 package pl.hosthub.backend.property;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pl.hosthub.backend.exception.PropertyNotFoudException;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -21,12 +22,34 @@ class PropertyController {
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<PropertyDto> getProperty(@PathVariable("id") Long id) {
-        try {
-            return ResponseEntity.ok(propertyService.getPropertyById(id));
-        } catch (PropertyNotFoudException exception) {
-            return ResponseEntity.notFound().build();
-        }
+    PropertyDto getProperty(@PathVariable("id") Long id) {
+        return propertyService.getPropertyById(id);
+    }
+
+    @PostMapping
+    ResponseEntity<PropertyDto> createProperty(@Valid @RequestBody PropertyRequest request) {
+        PropertyDto created = propertyService.createProperty(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(created.id())
+                .toUri();
+        return ResponseEntity.created(location).body(created);
+    }
+
+    @PutMapping("/{id}")
+    PropertyDto updateProperty(@PathVariable("id") Long id, @Valid @RequestBody PropertyRequest request) {
+        return propertyService.updateProperty(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteProperty(@PathVariable("id") Long id) {
+        propertyService.deleteProperty(id);
+    }
+
+    @ExceptionHandler(PropertyNotFoudException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    void handleNotFound() {
     }
 
     private final PropertyService propertyService;
