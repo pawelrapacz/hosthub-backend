@@ -1,8 +1,10 @@
-INSERT INTO users (username, password, name, role) VALUES ('john1', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john2', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john3', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john4', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
-INSERT INTO users (username, password, name, role) VALUES ('john5', '{bcrypt}$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'John', 'USER');
+INSERT INTO users (username, password, name, lastname, email, role) VALUES
+('john1', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
+('john2', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
+('john3', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
+('john4', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
+('john5', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER');
+
 
 INSERT INTO properties (
     name,
