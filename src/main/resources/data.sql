@@ -1,4 +1,6 @@
 INSERT INTO users (username, password, name, lastname, email, role) VALUES
+('qq', '{noop}qq', 'John', 'Smith', 'qq@example.com', 'USER'),
+('qqq', '{noop}qqq', 'John', 'Smith', 'qqq@example.com', 'USER'),
 ('john1', '{noop}password', 'John', 'Smith', 'user1@example.com', 'USER'),
 ('john2', '{noop}password', 'John', 'Smith', 'user2@example.com', 'USER'),
 ('john3', '{noop}password', 'John', 'Smith', 'user3@example.com', 'USER'),
