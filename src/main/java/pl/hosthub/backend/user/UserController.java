@@ -1,6 +1,6 @@
 package pl.hosthub.backend.user;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -10,10 +10,9 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import org.springframework.web.util.UriBuilder;
 import pl.hosthub.backend.auth.security.UserPrincipal;
-import pl.hosthub.backend.exception.UserNotFoundException;
 import pl.hosthub.backend.reservation.ReservationDto;
+import pl.hosthub.backend.reservation.UserReservationDto;
 
 @RestController
 @RequestMapping("/users")
@@ -35,7 +34,7 @@ class UserController {
         return userService.getUserByUsername(username);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     @GetMapping("/{id}/reservations")
     List<ReservationDto> getUserReservations(@PathVariable("id") Long id) {
         return userService.getUserReservations(id);
@@ -64,6 +63,19 @@ class UserController {
     @GetMapping("/me")
     UserDto getMe(@AuthenticationPrincipal UserPrincipal user) {
         return userService.getUserById(user.getId());
+    }
+
+    @Transactional(readOnly = true)
+    @GetMapping("/me/reservations")
+    List<UserReservationDto> getMyReservations(@AuthenticationPrincipal UserPrincipal user) {
+        return userService.getMyReservations(user.getId());
+    }
+
+    @Transactional(readOnly = true)
+    @GetMapping("/me/reservations/{reservationId}")
+    UserReservationDto getMyReservations(@AuthenticationPrincipal UserPrincipal user,
+                                         @PathVariable Long reservationId) {
+        return userService.getMyReservationById(user.getId(), reservationId);
     }
 
     private final UserService userService;
