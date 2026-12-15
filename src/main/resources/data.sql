@@ -1,9 +1,9 @@
 INSERT INTO users (username, password, name, lastname, email, role) VALUES
-('john1', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
-('john2', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
-('john3', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
-('john4', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER'),
-('john5', '{noop}password', 'John', 'Smith', 'user@example.com', 'USER');
+('john1', '{noop}password', 'John', 'Smith', 'user1@example.com', 'USER'),
+('john2', '{noop}password', 'John', 'Smith', 'user2@example.com', 'USER'),
+('john3', '{noop}password', 'John', 'Smith', 'user3@example.com', 'USER'),
+('john4', '{noop}password', 'John', 'Smith', 'user4@example.com', 'USER'),
+('john5', '{noop}password', 'John', 'Smith', 'user5@example.com', 'USER');
 
 
 INSERT INTO properties (

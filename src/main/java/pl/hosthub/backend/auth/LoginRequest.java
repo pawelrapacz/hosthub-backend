@@ -1,7 +1,13 @@
 package pl.hosthub.backend.auth;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 
-public record LoginRequest(@NotBlank String username, @NotEmpty String password) {
-}
+public record LoginRequest(
+        @NotBlank
+        String username,
+
+        @NotBlank
+        @Size(max = 72)
+        String password
+) {}

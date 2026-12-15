@@ -4,13 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import pl.hosthub.backend.auth.security.UserPrincipal;
-import pl.hosthub.backend.exception.UserNotFoundException;
-import pl.hosthub.backend.user.UserDto;
 
 @RestController
 @RequestMapping("/auth")
@@ -24,6 +20,15 @@ public class AuthController {
 
         authService.login(loginRequest, request, response);
         return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/register")
+    ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest registerRequest,
+                                  HttpServletRequest request,
+                                  HttpServletResponse response) {
+        authService.register(registerRequest, request, response);
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     private final AuthService authService;
