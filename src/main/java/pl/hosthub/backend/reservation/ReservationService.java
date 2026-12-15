@@ -11,14 +11,14 @@ import java.util.List;
 class ReservationService {
 
     List<ReservationDto> getReservations() {
-        return reservarionRepository.findAll().stream().map(reservationMapper::toDto).toList();
+        return reservationRepository.findAll().stream().map(reservationMapper::toDto).toList();
     }
 
     ReservationDto getReservationById(Long id) {
         return reservationMapper.toDto(
-                reservarionRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id)));
+                reservationRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id)));
     }
 
-    private final ReservarionRepository reservarionRepository;
+    private final ReservationRepository reservationRepository;
     private final ReservationMapper reservationMapper;
 }

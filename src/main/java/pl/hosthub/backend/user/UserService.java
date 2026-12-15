@@ -7,7 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
 import pl.hosthub.backend.exception.ReservationNotFoundException;
 import pl.hosthub.backend.exception.UserNotFoundException;
-import pl.hosthub.backend.reservation.ReservarionRepository;
+import pl.hosthub.backend.reservation.ReservationRepository;
 import pl.hosthub.backend.reservation.ReservationDto;
 import pl.hosthub.backend.reservation.ReservationMapper;
 import pl.hosthub.backend.reservation.UserReservationDto;
@@ -64,7 +64,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     UserReservationDto getMyReservationById(Long id, Long reservationId) {
-        return reservationMapper.toUserDto(reservarionRepository.findById(reservationId)
+        return reservationMapper.toUserDto(reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new ReservationNotFoundException(reservationId)));
     }
 
@@ -74,7 +74,7 @@ public class UserService {
 
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
-    private final ReservarionRepository reservarionRepository;
+    private final ReservationRepository reservationRepository;
     private final UserMapper userMapper;
     private final ReservationMapper reservationMapper;
 }
